@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Booking gloria.salon</title>
+<meta name="claude:search" content="Halaman booking salon online berbahasa Indonesia. Pelanggan memilih layanan, tanggal, dan jam, lalu mengirim booking lewat WhatsApp. Tampilan hangat dengan warna rose dan hijau zaitun. Mirip formulir reservasi salon atau barbershop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3ef;--surface:#fff;--ink:#2b2220;--muted:#7a6a65;--rose:#b5485d;--rose-ink:#fff;--olive:#4f5d3a;--line:#ead9d2;--soft:#f6e3df;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1615;--surface:#2a201e;--ink:#f6ebe7;--muted:#b9a59f;--rose:#e07890;--rose-ink:#2b1015;--olive:#b3c28f;--line:#43322f;--soft:#3a2a28}}
+:root[data-theme="dark"]{--bg:#1d1615;--surface:#2a201e;--ink:#f6ebe7;--muted:#b9a59f;--rose:#e07890;--rose-ink:#2b1015;--olive:#b3c28f;--line:#43322f;--soft:#3a2a28}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1,h2{font-family:'Fraunces',Georgia,serif;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.05;font-weight:800}
+.sub{color:var(--muted);margin:8px 0 20px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--rose);color:var(--rose-ink);border-color:var(--rose)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-size:1.2rem;margin-bottom:12px}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.svc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.svc:has(input:checked){border-color:var(--rose);background:var(--soft)}
+.svc input{accent-color:var(--rose);width:18px;height:18px}
+.svc span.n{flex:1;font-weight:600}.svc small{color:var(--muted);display:block;font-weight:400}
+.svc b{white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{padding:10px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--olive);color:var(--bg);border-color:var(--olive)}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:800;padding-top:8px}
+.btn{display:inline-block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--rose);color:var(--rose-ink);font:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-align:center;text-decoration:none}
+.btn.alt{background:var(--olive);color:var(--bg);margin-top:8px}
+.err{color:var(--rose);font-weight:700;min-height:1.4em;margin:8px 0}
+.item{border-bottom:1px solid var(--line);padding:12px 0}.item:last-child{border:0}
+.item .row{display:flex;justify-content:space-between;gap:8px}
+.del{background:none;border:0;color:var(--rose);font:inherit;font-weight:700;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>gloria.salon</h1>
+  <p class="sub">Pilih layanan, tanggal, dan jam. Booking dikonfirmasi lewat WhatsApp.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-selected="true">Buat booking</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false">Daftar booking</button>
+  </div>
+
+  <section id="p1">
+    <div class="card">
+      <h2>Layanan</h2>
+      <div id="svcs"></div>
+      <div class="total"><span>Total perkiraan</span><span id="total">Rp0</span></div>
+    </div>
+    <div class="card">
+      <h2>Jadwal</h2>
+      <label class="f" for="tgl">Tanggal</label>
+      <input type="date" id="tgl">
+      <label class="f">Jam (buka 09.00–19.00)</label>
+      <div class="slots" id="slots"></div>
+    </div>
+    <div class="card">
+      <h2>Data pelanggan</h2>
+      <label class="f" for="nama">Nama</label>
+      <input type="text" id="nama" autocomplete="name" placeholder="Nama lengkap">
+      <label class="f" for="hp">Nomor WhatsApp</label>
+      <input type="tel" id="hp" autocomplete="tel" placeholder="08xxxxxxxxxx">
+      <label class="f" for="cat">Catatan (opsional)</label>
+      <textarea id="cat" rows="2" placeholder="Contoh: rambut panjang, ingin warna cokelat"></textarea>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="kirim">Kirim booking</button>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card">
+      <h2>Booking tersimpan</h2>
+      <p id="ringkas"></p>
+      <a class="btn" id="wa" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      <p style="color:var(--muted);font-size:.9rem;margin:14px 0 6px">Jika WhatsApp tidak terbuka, salin pesan di bawah lalu kirim manual ke 085386791356.</p>
+      <textarea id="pesanTxt" rows="6" readonly onclick="this.select()"></textarea>
+      <button class="btn alt" id="baru">Buat booking baru</button>
+    </div>
+  </section>
+
+  <section id="p2" hidden>
+    <div class="card"><div id="list"></div></div>
+  </section>
+</div>
+
+<script>
+const OWNER_WA="6285386791356"; // nomor WhatsApp gloria.salon (format 62...)
+const SERVICES=[
+ {id:"potong",n:"Potong rambut",d:"30 menit",p:50000},
+ {id:"cream",n:"Creambath",d:"60 menit",p:80000},
+ {id:"spa",n:"Hair spa",d:"75 menit",p:150000},
+ {id:"warna",n:"Pewarnaan rambut",d:"120 menit",p:250000},
+ {id:"facial",n:"Facial",d:"60 menit",p:120000},
+ {id:"mani",n:"Manicure & pedicure",d:"90 menit",p:100000}
+];
+const HOURS=[];for(let h=9;h<19;h++){HOURS.push(String(h).padStart(2,"0")+".00")}
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const $=id=>document.getElementById(id);
+let bookings=[],jam=null,last=null;
+try{bookings=JSON.parse(localStorage.getItem("bookings-salon")||"[]")}catch(e){bookings=[]}
+function save(){try{localStorage.setItem("bookings-salon",JSON.stringify(bookings))}catch(e){}}
+
+$("svcs").innerHTML=SERVICES.map(s=>`<label class="svc"><input type="checkbox" value="${s.id}"><span class="n">${s.n}<small>${s.d}</small></span><b>${rp(s.p)}</b></label>`).join("");
+const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+$("tgl").min=$("tgl").value=today.toISOString().slice(0,10);
+
+function chosen(){return SERVICES.filter(s=>document.querySelector(`#svcs input[value="${s.id}"]`).checked)}
+function updTotal(){$("total").textContent=rp(chosen().reduce((a,s)=>a+s.p,0))}
+function drawSlots(){
+  const taken=bookings.filter(b=>b.tgl===$("tgl").value).map(b=>b.jam);
+  if(taken.includes(jam))jam=null;
+  $("slots").innerHTML=HOURS.map(h=>`<button type="button" class="slot" data-h="${h}" aria-pressed="${h===jam}" ${taken.includes(h)?"disabled":""}>${h}</button>`).join("");
+}
+$("svcs").addEventListener("change",updTotal);
+$("tgl").addEventListener("change",drawSlots);
+$("slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;jam=b.dataset.h;drawSlots()});
+
+$("kirim").onclick=()=>{
+  const sv=chosen(),nama=$("nama").value.trim(),hp=$("hp").value.replace(/[^0-9+]/g,""),tgl=$("tgl").value;
+  let m="";
+  if(!sv.length)m="Pilih minimal satu layanan.";
+  else if(!tgl)m="Pilih tanggal kunjungan.";
+  else if(!jam)m="Pilih jam kunjungan.";
+  else if(nama.length<2)m="Isi nama Anda.";
+  else if(hp.length<9)m="Isi nomor WhatsApp yang valid.";
+  $("err").textContent=m;if(m)return;
+  const total=sv.reduce((a,s)=>a+s.p,0);
+  const tglTxt=new Date(tgl+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  last={id:Date.now(),nama,hp,tgl,jam,layanan:sv.map(s=>s.n),total,cat:$("cat").value.trim()};
+  bookings.push(last);save();
+  const pesan=`Halo gloria.salon, saya ingin booking.\nNama: ${nama}\nLayanan: ${last.layanan.join(", ")}\nTanggal: ${tglTxt}\nJam: ${jam}\nTotal perkiraan: ${rp(total)}`+(last.cat?`\nCatatan: ${last.cat}`:"");
+  $("wa").href="https://api.whatsapp.com/send?phone="+OWNER_WA+"&text="+encodeURIComponent(pesan);$("pesanTxt").value=pesan;
+  $("ringkas").textContent=`${nama}, booking Anda untuk ${tglTxt} pukul ${jam} sudah tersimpan. Kirim konfirmasi ke salon lewat WhatsApp.`;
+  $("p1").hidden=true;$("done").hidden=false;
+};
+$("baru").onclick=()=>{
+  document.querySelectorAll("#svcs input").forEach(i=>i.checked=false);
+  ["nama","hp","cat"].forEach(i=>$(i).value="");jam=null;updTotal();drawSlots();
+  $("done").hidden=true;$("p1").hidden=false;
+};
+
+function drawList(){
+  const l=[...bookings].sort((a,b)=>(a.tgl+a.jam).localeCompare(b.tgl+b.jam));
+  $("list").innerHTML=l.length?l.map(b=>`<div class="item"><div class="row"><b>${esc(b.nama)}</b><button class="del" data-id="${b.id}">Batalkan</button></div><div>${b.tgl} · ${b.jam} · ${esc(b.hp)}</div><div style="color:var(--muted)">${b.layanan.map(esc).join(", ")} (${rp(b.total)})</div></div>`).join(""):`<div class="empty">Belum ada booking. Buat booking pertama di tab sebelah.</div>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("list").addEventListener("click",e=>{const d=e.target.closest(".del");if(!d)return;bookings=bookings.filter(b=>String(b.id)!==d.dataset.id);save();drawList();drawSlots()});
+
+function tab(n){
+  $("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2);
+  $("p1").hidden=n!==1||!$("done").hidden;$("done").hidden=n!==1||$("done").hidden;$("p2").hidden=n!==2;
+  if(n===2)drawList();else drawSlots();
+}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+drawSlots();
+</script>
+</body>
+</html>
